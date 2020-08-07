@@ -1,23 +1,84 @@
 # **GenNet**
 **Framework for Interpretable Neural Networks for genetics**
 
-1. What is GenNet?
-2. How to use the GenNet from command line
-3. GenNet.py convert
-4. GenNet.py train
-5. GenNet.py plot
+1. [What is GenNet?](what)
+1. [Getting started](start)
+1. [GenNet from command line.](how)
+1. [GenNet.py convert](convert)
+1. [GenNet.py train](train)
+1. [GenNet.py plot](plot)
 
-
-## What is GenNet?
+<a name="what"/>
+## What is GenNet? [my internal link|internal-ref]]
 <img align = "right" src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/figure1_github.PNG" width="450">
-GenNet is a command line tool that can be used to create neural networks for (mainly) genetics. GenNet gives the opportunity to let you decide what should be connected to what. Any information that groups knowledge can therefore be used to define connections in the network. For example, gene annotations can be used to group genetic variants into genes, as seen in the first layer of the image. This creates meaningful and interpretable connections. When the network is trained the network learns which connections are important for the predicted phenotype and assigns these connections a higher weight. For more information about the framework and the interpretation read the 
+GenNet is a command line tool that can be used to create neural networks for (mainly) genetics. GenNet gives the opportunity to let you decide what should be connected to what. Any information that groups knowledge can therefore be used to define connections in the network. For example, gene annotations can be used to group genetic variants into genes, as seen in the first layer of the image. This creates meaningful and interpretable connections. When the network is trained the network learns which connections are important for the predicted phenotype and assigns these connections a higher weight. For more information about the framework and the interpretation read the
+
 [paper](https://www.biorxiv.org/content/10.1101/2020.06.19.159152v1.full.pdf)
 
-GenNet comes with a layer in TensorFlow that lets you decide what to connect to what.
+The Gennet framework is based on tensorflow, click [here](https://github.com/ArnovanHilten/GenNet/blob/master/utils/LocallyDirectedConnected_tf2.py) for the custom layer.
+</a>
+<a name="how"/>
+
+## 2. Getting started.
+
+### Prerequisites:
+
+- GenNet uses [CUDA](https://developer.nvidia.com/cuda-10.1-download-archive-base). Please make sure you have the correct version of CUDA installed. GenNet has been tested for:
+
+  * CUDA  9.1 & Tensorflow 1.12.0 
+  * CUDA 10.0 & Tensorflow 1.13.1
+  * CUDA 10.0 & Tensorflow 2.0.0-beta1
+  * CUDA 10.1 & Tensorflow 2.2.0
+### Clone the repository
+
+Open terminal. Navigate to the a place where you want to store the project. Clone the repository:
+```
+git clone https://github.com/arnovanhilten/GenNet
+```
+### Install the virtual envionment
+
+**Navigate to the home folder and create a virtual environment**
+```
+cd ~
+python3 -m venv env_GenNet
+```
+
+This automatically instals the latest Tensorflow version for which GenNet has been tested. If you have an older version of CUDA install the appriopriate tensorflow-gpu by
+`pip install tensorflow-gpu==1.13.1` (change 1.13.1 to your version).
+
+**Activate the environment**
+```
+source env_GenNet/bin/activate
+```
+
+**Install the packages**
+```
+pip3 install --upgrade pip
+pip3 install -r requirements_GenNet.txt
+
+```
+*Gennet is ready to use!*
+
+## 3. How to use the GenNet from command line.
+
+The command l
 
 
 
+*Open the command line and navigate to the GenNet folder*
+
+start the command line program by:
+
+```
+python GenNet.py
+```
 
 
 
-
+</a>
+<a name="convert"/>
+</a>
+<a name="train"/>
+</a>
+<a name="plot"/>
+</a>
