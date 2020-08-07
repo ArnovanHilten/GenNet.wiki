@@ -72,13 +72,27 @@ start the command line program by:
 ```
 python GenNet.py
 ```
-
-
+type --help for help
 
 </a>
 <a name="convert"/>
+## 4. GenNet.py convert
+
+convert bed and vcf to .h5
+
 </a>
 <a name="train"/>
+## 5. GenNet.py train
+
+Training the network
+
 </a>
 <a name="plot"/>
 </a>
+## 6. GenNet.py plot
+
+Generate plots
+
+
+
+
