@@ -1,5 +1,5 @@
 # GenNet: Framework for Interpretable Neural Networks
-[The bioRxiv paper](https://www.biorxiv.org/content/10.1101/2020.06.19.159152v1)
+[BioRxiv paper](https://www.biorxiv.org/content/10.1101/2020.06.19.159152v1)
 
 <img src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/figure1_github.PNG" width="500">
 
@@ -12,4 +12,3 @@
   * CUDA 10.0 & Tensorflow 2.0.0-beta1
   * CUDA 10.1 & Tensorflow 2.2.0
 
-## Command Line Interface
