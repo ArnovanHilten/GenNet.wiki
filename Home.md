@@ -1,7 +1,7 @@
 # **GenNet**
 **Framework for Interpretable Neural Networks for genetics**
 
-1. [What is GenNet?](https://github.com/ArnovanHilten/GenNet/wiki#1-what-is-GenNet?)
+1. [What is GenNet?](https://github.com/ArnovanHilten/GenNet/wiki#what-is-gennet)
 1. [Getting started](https://github.com/ArnovanHilten/GenNet/wiki#2-getting-started)
 1. [GenNet from command line.](https://github.com/ArnovanHilten/GenNet/wiki#3-how-to-use-the-gennet-from-command-line)
 1. [GenNet.py convert](https://github.com/ArnovanHilten/GenNet/wiki#4-gennetpy-convert)
@@ -62,8 +62,30 @@ pip3 install -r requirements_GenNet.txt
 
 ## 3. How to use the GenNet from command line.
 
-The command l
+![](https://github.com/ArnovanHilten/GenNet/blob/master/figures/Gennet_wiki_overview.png?raw=true)
 
+GenNet Command line takes 3 inputs.
+
+1. Genotype.h5 - a genotype matrix, each row is an example (subject) each column is a feature (e.g. genetic variant).
+1. subject.csv - a .csv file with the following columns:
+    * patient_id: am ID for each patient
+    * labels: phenotype (with zeros and ones for classification and values for regression)
+    * genotype_row: in which row the subject is in the genotype.h5 file
+    * set: in which set the patient belongs (1 = training set, 2 =  validation set, 3 = test, others= ignored)
+1. topology - each row is a "path" of the network, from input to output node.
+
+Topology example:
+
+| layer0_node | layer0_name | layer1_node | layer1_name | layer2_node | layer2_name |
+|-------------|-------------|-------------|-------------|-------------|-------------|
+| 0           | SNP0        | 0           | HERC2       | 0           | Causal_path |
+| 1           | SNP1        | 0           | HERC2       | 0           | Causal_path |
+| 5           | SNP5        | 1           | BRCA2       | 0           | Causal_path |
+
+
+
+
+The command l
 
 
 *Open the command line and navigate to the GenNet folder*
