@@ -1,5 +1,7 @@
-# GenNet: Framework for Interpretable Neural Networks
+# GenNet
+## Framework for Interpretable Neural Networks
 
+Welcome on the wiki!
 
 <img src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/figure1_github.PNG" width="500">
 
