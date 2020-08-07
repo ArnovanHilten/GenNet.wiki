@@ -1,14 +1,13 @@
 # **GenNet**
 **Framework for Interpretable Neural Networks for genetics**
 
-1. [What is GenNet?](what)
-1. [Getting started](start)
+1. [What is GenNet?](https://github.com/ArnovanHilten/GenNet/wiki#1-what-is-GenNet?)
+1. [Getting started](https://github.com/ArnovanHilten/GenNet/wiki#2-getting-started)
 1. [GenNet from command line.](how)
 1. [GenNet.py convert](convert)
 1. [GenNet.py train](train)
 1. [GenNet.py plot](plot)
 
-<a name="what"/>
 
 ## What is GenNet?
 
