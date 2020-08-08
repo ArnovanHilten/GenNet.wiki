@@ -4,9 +4,10 @@
 1. [What is GenNet?](https://github.com/ArnovanHilten/GenNet/wiki#what-is-gennet)
 1. [Getting started](https://github.com/ArnovanHilten/GenNet/wiki#2-getting-started)
 1. [GenNet from command line.](https://github.com/ArnovanHilten/GenNet/wiki#3-how-to-use-the-gennet-from-command-line)
-1. [GenNet.py convert](https://github.com/ArnovanHilten/GenNet/wiki#4-gennetpy-convert)
-1. [GenNet.py train](https://github.com/ArnovanHilten/GenNet/wiki#5-gennetpy-train)
-1. [GenNet.py plot](https://github.com/ArnovanHilten/GenNet/wiki#6-gennetpy-plot)
+   * [Preparing the data] https://github.com/ArnovanHilten/GenNet/wiki/Home/_edit#preparing-the-data
+   * [GenNet.py convert](https://github.com/ArnovanHilten/GenNet/wiki#4-gennetpy-convert)
+   * [GenNet.py train](https://github.com/ArnovanHilten/GenNet/wiki#5-gennetpy-train)
+   * [GenNet.py plot](https://github.com/ArnovanHilten/GenNet/wiki#6-gennetpy-plot)
 
 
 ## What is GenNet?
@@ -64,7 +65,9 @@ pip3 install -r requirements_GenNet.txt
 
 ![](https://github.com/ArnovanHilten/GenNet/blob/master/figures/Gennet_wiki_overview.png?raw=true)
 
-GenNet Command line takes 3 inputs.
+
+### Preparing the data
+As seen in the overview  the commmand line takes 3 inputs:
 
 1. Genotype.h5 - a genotype matrix, each row is an example (subject) each column is a feature (e.g. genetic variant).
 1. subject.csv - a .csv file with the following columns:
@@ -74,7 +77,8 @@ GenNet Command line takes 3 inputs.
     * set: in which set the patient belongs (1 = training set, 2 =  validation set, 3 = test, others= ignored)
 1. topology - each row is a "path" of the network, from input to output node.
 
-Topology example:
+
+Topology example (from GenNet/processed_data/example_study) :
 
 | layer0_node | layer0_name | layer1_node | layer1_name | layer2_node | layer2_name  |
 |-------------|-------------|-------------|-------------|-------------|--------------|
@@ -82,10 +86,13 @@ Topology example:
 | 5           | SNP5        | 1           | BRCA2       | 0           | Causal_path  |
 | 76          | SNP76       | 6           | EGFR        | 1           | Control_path |
 
-The input 5 is connected to the   
+NOTE: It is important to name the column headers as shown in the table.
+The input 5 is connected to the node number 1 in layer 1. That node is connected to node 0 in layer 2. This is the last given layer name so this node is also connected to the output. *The network will have as many layers as there are columns with the name layer.._node*.
+Creating 10 columns with the names layer0_node, layer1_node.. layer10_node will results in 10 layers.
 
-The command l
+Tip: Use as example the example study found in the processed_data folder.
 
+### Running GenNet
 
 *Open the command line and navigate to the GenNet folder*
 
