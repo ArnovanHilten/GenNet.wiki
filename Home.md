@@ -21,7 +21,7 @@ The Gennet framework is based on tensorflow, click [here](https://github.com/Arn
 </a>
 <a name="how"/>
 
-## 2. Getting started.
+## 2. Getting started
 
 ### Prerequisites:
 
@@ -61,7 +61,7 @@ pip3 install -r requirements_GenNet.txt
 ```
 *Gennet is ready to use!*
 
-## 3. How to use the GenNet from command line.
+## 3. GenNet command line.
 <img align = "right" src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/Gennet_wiki_overview.png?raw=true" width="480">
 
 ### Preparing the data
@@ -99,8 +99,8 @@ Open the command line and navigate to the GenNet folder then choose one of the m
 
 #### GenNet.py convert
 
-To be implemented.
-convert bed and vcf to .h5 
+Work in progress.
+ 
 
 </a>
 <a name="train"/>
