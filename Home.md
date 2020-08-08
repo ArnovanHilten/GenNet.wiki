@@ -76,14 +76,13 @@ GenNet Command line takes 3 inputs.
 
 Topology example:
 
-| layer0_node | layer0_name | layer1_node | layer1_name | layer2_node | layer2_name |
-|-------------|-------------|-------------|-------------|-------------|-------------|
-| 0           | SNP0        | 0           | HERC2       | 0           | Causal_path |
-| 1           | SNP1        | 0           | HERC2       | 0           | Causal_path |
-| 5           | SNP5        | 1           | BRCA2       | 0           | Causal_path |
+| layer0_node | layer0_name | layer1_node | layer1_name | layer2_node | layer2_name  |
+|-------------|-------------|-------------|-------------|-------------|--------------|
+| 0           | SNP0        | 0           | HERC2       | 0           | Causal_path  |
+| 5           | SNP5        | 1           | BRCA2       | 0           | Causal_path  |
+| 76          | SNP76       | 6           | EGFR        | 1           | Control_path |
 
-
-
+The input 5 is connected to the   
 
 The command l
 
