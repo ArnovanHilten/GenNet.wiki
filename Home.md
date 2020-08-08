@@ -3,11 +3,11 @@
 
 1. [What is GenNet?](https://github.com/ArnovanHilten/GenNet/wiki#what-is-gennet)
 1. [Getting started](https://github.com/ArnovanHilten/GenNet/wiki#2-getting-started)
-1. [GenNet command line.](https://github.com/ArnovanHilten/GenNet/wiki#3-how-to-use-the-gennet-from-command-line)
-   * [Preparing the data](https://github.com/ArnovanHilten/GenNet/wiki/Home/_edit#preparing-the-data)
-   * [GenNet.py convert](https://github.com/ArnovanHilten/GenNet/wiki#4-gennetpy-convert)
-   * [GenNet.py train](https://github.com/ArnovanHilten/GenNet/wiki#5-gennetpy-train)
-   * [GenNet.py plot](https://github.com/ArnovanHilten/GenNet/wiki#6-gennetpy-plot)
+1. [GenNet command line.](https://github.com/ArnovanHilten/GenNet/wiki#3-gennet-command-line)
+   * [Preparing the data](https://github.com/ArnovanHilten/GenNet/wiki#preparing-the-data)
+   * [GenNet.py convert](https://github.com/ArnovanHilten/GenNet/wiki#gennetpy-convert)
+   * [GenNet.py train](https://github.com/ArnovanHilten/GenNet/wiki#gennetpy-train)
+   * [GenNet.py plot](https://github.com/ArnovanHilten/GenNet/wiki#gennetpy-plot)
 
 
 ## What is GenNet?
