@@ -3,8 +3,8 @@
 
 1. [What is GenNet?](https://github.com/ArnovanHilten/GenNet/wiki#what-is-gennet)
 1. [Getting started](https://github.com/ArnovanHilten/GenNet/wiki#2-getting-started)
-1. [GenNet from command line.](https://github.com/ArnovanHilten/GenNet/wiki#3-how-to-use-the-gennet-from-command-line)
-   * [Preparing the data] https://github.com/ArnovanHilten/GenNet/wiki/Home/_edit#preparing-the-data
+1. [GenNet command line.](https://github.com/ArnovanHilten/GenNet/wiki#3-how-to-use-the-gennet-from-command-line)
+   * [Preparing the data](https://github.com/ArnovanHilten/GenNet/wiki/Home/_edit#preparing-the-data)
    * [GenNet.py convert](https://github.com/ArnovanHilten/GenNet/wiki#4-gennetpy-convert)
    * [GenNet.py train](https://github.com/ArnovanHilten/GenNet/wiki#5-gennetpy-train)
    * [GenNet.py plot](https://github.com/ArnovanHilten/GenNet/wiki#6-gennetpy-plot)
@@ -62,20 +62,18 @@ pip3 install -r requirements_GenNet.txt
 *Gennet is ready to use!*
 
 ## 3. How to use the GenNet from command line.
-
-![](https://github.com/ArnovanHilten/GenNet/blob/master/figures/Gennet_wiki_overview.png?raw=true)
-
+<img align = "right" src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/Gennet_wiki_overview.png?raw=true" width="480">
 
 ### Preparing the data
 As seen in the overview  the commmand line takes 3 inputs:
 
-1. Genotype.h5 - a genotype matrix, each row is an example (subject) each column is a feature (e.g. genetic variant).
-1. subject.csv - a .csv file with the following columns:
+1. **genotype.h5** - a genotype matrix, each row is an example (subject) each column is a feature (e.g. genetic variant).
+1. **subject.csv** - a .csv file with the following columns:
     * patient_id: am ID for each patient
     * labels: phenotype (with zeros and ones for classification and values for regression)
     * genotype_row: in which row the subject is in the genotype.h5 file
     * set: in which set the patient belongs (1 = training set, 2 =  validation set, 3 = test, others= ignored)
-1. topology - each row is a "path" of the network, from input to output node.
+1. **topology** - each row is a "path" of the network, from input to output node.
 
 
 Topology example (from GenNet/processed_data/example_study) :
@@ -94,34 +92,57 @@ Tip: Use as example the example study found in the processed_data folder.
 
 ### Running GenNet
 
-*Open the command line and navigate to the GenNet folder*
-
-start the command line program by:
-
-```
-python GenNet.py
-```
-type --help for help
+Open the command line and navigate to the GenNet folder then choose one of the modes:
 
 </a>
 <a name="convert"/>
 
-## 4. GenNet.py convert
+#### GenNet.py convert
 
-convert bed and vcf to .h5
+To be implemented.
+convert bed and vcf to .h5 
 
 </a>
 <a name="train"/>
 
-## 5. GenNet.py train
+#### GenNet.py train
 
-Training the network
+Trains the neural network. The first argument is the path to the folder with the three required files. The second argument is the experiment identifier.
+**Example**: python GenNet.py train ./processed_data/example_study/ 1
 
+
+**Usage**: GenNet.py train [-h] [-problem_type {classification,regression}]
+                       [-wpc weight positive class] [-lr learning rate]
+                       [-bs batch size] [-epochs number of epochs] [-L1]
+                       path ID
+```
+Positional arguments:
+  path                  path to the data
+  ID                    ID of the experiment
+
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -problem_type {classification,regression}
+                        Type of problem, choices are: classification or
+                        regression
+  -wpc weight positive class
+                        Hyperparameter:weight of the positive class
+  -lr learning rate, --learning_rate learning rate
+                        Hyperparameter: learning rate of the optimizer
+  -bs batch size, --batch_size batch size
+                        Hyperparameter: batch size
+  -epochs number of epochs
+                        Hyperparameter: batch size
+  -L1                   Hyperparameter: value for the L1 regularization
+                        pentalty similar as in lasso, enforces sparsity
+
+```
 </a>
 <a name="plot"/>
 
 
-## 6. GenNet.py plot
+#### GenNet.py plot
 
 Generate plots
 
