@@ -10,8 +10,6 @@
 
 ## 2. Tutorial
 
-<img align = "right" src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/figures/classification_example/Manhattan_relative_importance_SNPs.png?raw=true" width="480">
-
 Install GenNet according to the readme. TIP: if you are using GenNet on a cluster there are often precompiled modules available. Create a virtual environment and load the precompiled modules (For example: `module module load TensorFlow/2.2.0-fosscuda-2019b-Python-3.7.4`) before` pip3 install -r requirements_GenNet.txt`. 
 
 To test GenNet you can run the example study. To run the classification example:
@@ -33,6 +31,12 @@ To test GenNet you can run the example study. To run the classification example:
     * `python GenNet.py plot 1 -type layer_weight -layer_n 0` 
     * `python GenNet.py plot 1 -type layer_weight -layer_n 1`
     * `python GenNet.py plot 1 -type layer_weight -layer_n 2`
+
+The manhattan with the relative importance of all input SNPs is shown below. All plots for the classification example can be found here: https://github.com/ArnovanHilten/GenNet/tree/master/figures/classification_example 
+
+
+
+<img src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/classification_example/Manhattan_relative_importance_SNPs.png?raw=true" >
 
 
 
