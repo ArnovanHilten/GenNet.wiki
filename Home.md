@@ -72,14 +72,59 @@ Tip: Use as example the example study found in the processed_data folder.
 
 # Modules
 
-Open the command line and navigate to the GenNet folder then choose one of the modes:
+```
+usage: GenNet.py [-h] {convert,train,plot,topology} ...
+
+GenNet: Interpretable neural networks for phenotype prediction.
+
+positional arguments:
+  {convert,train,plot,topology}
+                        GenNet main options
+    convert             Convert genotype data to hdf5
+    train               Trains the network
+    plot                Generate plots from a trained network
+    topology            Create standard topology files
+
+optional arguments:
+  -h, --help            show this help message and exit
+```
 
 </a>
 <a name="convert"/>
 
 ## GenNet.py convert
 
-Work in progress.
+The current pipeline works well for small (< 100 GB) datasets for larger datasets please contact a.vanhilten@erasmusmc.nl 
+
+**example**: python GenNet.py convert -g /media/charlesdarwin/plink/  -o /media/charlesdarwin/processed_data/  -study_name name_of_plink_files -step all
+
+```
+usage: GenNet.py convert [-h] [-g GENOTYPE [GENOTYPE ...]] -study_name
+                         STUDY_NAME [STUDY_NAME ...] [-variants VARIANTS]
+                         [-o OUT] [-ID] [-vcf] [-tcm TCM]
+                         [-step {all,hase_convert,merge,impute,exclude,transpose,merge_transpose,checksum}]
+                         [-n_jobs N_JOBS]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -g GENOTYPE [GENOTYPE ...], --genotype GENOTYPE [GENOTYPE ...]
+                        path/paths to genotype data folder
+  -study_name STUDY_NAME [STUDY_NAME ...]
+                        Name for saved genotype data, without ext
+  -variants VARIANTS    Path to file with row numbers of variants to include,
+                        if none is given all variants will be used
+  -o OUT, --out OUT     path for saving the results, default ./processed_data
+  -ID                   Flag to convert minimac data to genotype per subject
+                        files first (default False)
+  -vcf                  Flag for VCF data to convert
+  -tcm TCM              Modifier for chunk size during TRANSPOSING make it
+                        lower if you run out of memory during transposing
+  -step {all,hase_convert,merge,impute,exclude,transpose,merge_transpose,checksum}
+                        Modifier to choose step to do
+  -n_jobs N_JOBS        Choose jobs > 1 for multiple job submission on a
+                        cluster
+
+```
  
 
 </a>
