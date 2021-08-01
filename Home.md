@@ -1,65 +1,34 @@
 # **GenNet**
 **Framework for Interpretable Neural Networks for genetics**
 
-1. [What is GenNet?](https://github.com/ArnovanHilten/GenNet/wiki#what-is-gennet)
-1. [Getting started](https://github.com/ArnovanHilten/GenNet/wiki#2-getting-started)
+1. [Getting started](https://github.com/ArnovanHilten/GenNet/wiki#2-Tutorial)
 1. [GenNet command line.](https://github.com/ArnovanHilten/GenNet/wiki#3-gennet-command-line)
    * [Preparing the data](https://github.com/ArnovanHilten/GenNet/wiki#preparing-the-data)
    * [GenNet.py convert](https://github.com/ArnovanHilten/GenNet/wiki#gennetpy-convert)
    * [GenNet.py train](https://github.com/ArnovanHilten/GenNet/wiki#gennetpy-train)
    * [GenNet.py plot](https://github.com/ArnovanHilten/GenNet/wiki#gennetpy-plot)
 
+## 2. Tutorial
 
-## What is GenNet?
+Install GenNet according to the readme. TIP: if you are using GenNet on a cluster there are often precompiled modules available. Create a virtual environment and load the precompiled modules (For example: `module module load TensorFlow/2.2.0-fosscuda-2019b-Python-3.7.4`) before` pip3 install -r requirements_GenNet.txt`. 
 
-<img align = "right" src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/figure1_github.PNG" width="450">
-GenNet is a command line tool that can be used to create neural networks for (mainly) genetics. GenNet gives the opportunity to let you decide what should be connected to what. Any information that groups knowledge can therefore be used to define connections in the network. For example, gene annotations can be used to group genetic variants into genes, as seen in the first layer of the image. This creates meaningful and interpretable connections. When the network is trained the network learns which connections are important for the predicted phenotype and assigns these connections a higher weight. For more information about the framework and the interpretation read the
+To test GenNet you can run the example study. To run the classification example:
 
-[paper](https://www.biorxiv.org/content/10.1101/2020.06.19.159152v1.full.pdf)
+1. Activate your virtual environment and navigate to the GenNet folder.
 
-The Gennet framework is based on tensorflow, click [here](https://github.com/ArnovanHilten/GenNet/blob/master/utils/LocallyDirectedConnected_tf2.py) for the custom layer.
-</a>
-<a name="how"/>
+1. **Train the network on the example data**: `python GenNet.py train ./examples/example_classification/ 1`. The first argument is the path to the example_classification folder. The second argument is the jobid, an unique number for each experiment. If you ran an experiment succesfully and use the same jobid the network will load the trained network from the previous experiment and use this to evaluate the performance on the validation and test set. More information about the arguments and the optional arguments can be inspected using `python GenNet.py train --help`. After using the command it shows first information about your GPU followed by an overview of the network and the training process of the network. Training the example network should take a couple of minutes.
 
-## 2. Getting started
 
-### Prerequisites:
+1. Use the build-in plot functions to visualize your results. To see your options use: `python GenNet.py plot --help` or the plot section in Modules. Visualing the example study:
 
-- GenNet uses [CUDA](https://developer.nvidia.com/cuda-10.1-download-archive-base). Please make sure you have the correct version of CUDA installed. GenNet has been tested for:
+    *python GenNet.py plot 5 -type layer_weight -layer_n 0
+    *python GenNet.py plot 5 -type layer_weight -layer_n 0
 
-  * CUDA  9.1 & Tensorflow 1.12.0 
-  * CUDA 10.0 & Tensorflow 1.13.1
-  * CUDA 10.0 & Tensorflow 2.0.0-beta1
-  * CUDA 10.1 & Tensorflow 2.2.0
-### Clone the repository
 
-Open terminal. Navigate to the a place where you want to store the project. Clone the repository:
-```
-git clone https://github.com/arnovanhilten/GenNet
-```
-### Install the virtual envionment
 
-**Navigate to the home folder and create a virtual environment**
-```
-cd ~
-python3 -m venv env_GenNet
-```
 
-This automatically instals the latest Tensorflow version for which GenNet has been tested. If you have an older version of CUDA install the appriopriate tensorflow-gpu by
-`pip install tensorflow-gpu==1.13.1` (change 1.13.1 to your version).
 
-**Activate the environment**
-```
-source env_GenNet/bin/activate
-```
 
-**Install the packages**
-```
-pip3 install --upgrade pip
-pip3 install -r requirements_GenNet.txt
-
-```
-*Gennet is ready to use!*
 
 ## 3. GenNet command line.
 <img align = "right" src="https://github.com/ArnovanHilten/GenNet/blob/master/figures/Gennet_wiki_overview.png?raw=true" width="480">
@@ -90,14 +59,14 @@ Creating 10 columns with the names layer0_node, layer1_node.. layer10_node will 
 
 Tip: Use as example the example study found in the processed_data folder.
 
-### Running GenNet
+# Modules
 
 Open the command line and navigate to the GenNet folder then choose one of the modes:
 
 </a>
 <a name="convert"/>
 
-#### GenNet.py convert
+## GenNet.py convert
 
 Work in progress.
  
@@ -105,9 +74,10 @@ Work in progress.
 </a>
 <a name="train"/>
 
-#### GenNet.py train
+## GenNet.py train
 
 Trains the neural network. The first argument is the path to the folder with the three required files. The second argument is the experiment identifier.
+
 **Example**: python GenNet.py train ./processed_data/example_study/ 1
 
 
@@ -141,11 +111,34 @@ optional arguments:
 </a>
 <a name="plot"/>
 
+## GenNet.py plot
 
-#### GenNet.py plot
+Generate plots from results
 
-Generate plots
+latest info python GenNet.py plot --help
+
+**Example**: python GenNet.py plot 1 -type layer_weight -layer_n 0
+
+**Example**: python GenNet.py plot 1 -type sunburst
+
+**Example**: python GenNet.py plot 1 -type manhattan_relative_importance
 
 
+**Usage**: GenNet.py plot [-h]
+                      [-type {layer_weight,sunburst,manhattan_relative_importance}]
+                      [-layer_n Layer_number:]
+                      ID
+```
+positional arguments:
+  ID                    ID of the experiment
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -type {layer_weight,sunburst,manhattan_relative_importance}
+  -layer_n Layer_number:
+                        Only for layer weight: Number of the to be plotted
+
+```
 </a>
+
 
