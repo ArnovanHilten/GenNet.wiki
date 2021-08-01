@@ -21,13 +21,12 @@ To test GenNet you can run the example study. To run the classification example:
 
 1. Use the build-in plot functions to visualize your results. To see your options use: `python GenNet.py plot --help` or the plot section in Modules. Visualing the example study:
 
-    *python GenNet.py plot 5 -type layer_weight -layer_n 0
-    *python GenNet.py plot 5 -type layer_weight -layer_n 0
-
-
-
-
-
+   * `python GenNet.py plot 1 -type manhattan_relative_importance` Manhattan plot using the relative importance (multiplication of all the weights from the output to the input) 
+    * `python GenNet.py plot 1 -type sunburst` the relative importance are summed over genes, pathways or tissues and displayed in a sunburst plot.
+Or plot the weights of the network per layer: 
+    * `python GenNet.py plot 1 -type layer_weight -layer_n 0` 
+    * `python GenNet.py plot 1 -type layer_weight -layer_n 1`
+    * `python GenNet.py plot 1 -type layer_weight -layer_n 2`
 
 
 ## 3. GenNet command line.
