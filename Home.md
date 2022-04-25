@@ -16,21 +16,21 @@ To test GenNet you can run the example study. To run the classification example:
 
 1. Activate your virtual environment and navigate to the GenNet folder.
 
-1. **Train the network on the example data**: `python GenNet.py train ./examples/example_classification/ 1`. The first argument is the path to the example_classification folder. The second argument is the jobid, an unique number for each experiment. If you ran an experiment succesfully and use the same jobid the network will load the trained network from the previous experiment and use this to evaluate the performance on the validation and test set. More information about the arguments and the optional arguments can be inspected using `python GenNet.py train --help`. After using the command it shows first information about your GPU followed by an overview of the network and the training process of the network. Training the example network should take a couple of minutes.
+1. **Train the network on the example data**: `python GenNet.py train -path ./examples/example_classification/ -ID 1`. The first argument is the path to the example_classification folder. The second argument is the jobid, an unique number for each experiment. If you ran an experiment succesfully and use the same jobid the network will load the trained network from the previous experiment and use this to evaluate the performance on the validation and test set. More information about the arguments and the optional arguments can be inspected using `python GenNet.py train --help`. After using the command it shows first information about your GPU followed by an overview of the network and the training process of the network. Training the example network should take a couple of minutes.
 
 
 1. Use the build-in plot functions to visualize your results. To see your options use: `python GenNet.py plot --help` or the plot section in Modules. Visualing the example study:
 
 
 
-   * `python GenNet.py plot 1 -type manhattan_relative_importance` Manhattan plot using the relative importance (multiplication of all the weights from the output to the input) 
-    * `python GenNet.py plot 1 -type sunburst` the relative importance are summed over genes, pathways or tissues and displayed in a sunburst plot.
+   * `python GenNet.py plot -ID 1 -type manhattan_relative_importance` Manhattan plot using the relative importance (multiplication of all the weights from the output to the input) 
+    * `python GenNet.py plot -ID 1 -type sunburst` the relative importance are summed over genes, pathways or tissues and displayed in a sunburst plot.
 
     Or plot the weights of the network per layer: 
 
-    * `python GenNet.py plot 1 -type layer_weight -layer_n 0` 
-    * `python GenNet.py plot 1 -type layer_weight -layer_n 1`
-    * `python GenNet.py plot 1 -type layer_weight -layer_n 2`
+    * `python GenNet.py plot -ID 1 -type layer_weight -layer_n 0` 
+    * `python GenNet.py plot -ID 1 -type layer_weight -layer_n 1`
+    * `python GenNet.py plot -ID 1 -type layer_weight -layer_n 2`
 
 The manhattan with the relative importance of all input SNPs is shown below. All plots for the classification example can be found here: https://github.com/ArnovanHilten/GenNet/tree/master/figures/classification_example 
 
